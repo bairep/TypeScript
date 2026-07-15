@@ -1,0 +1,17 @@
+{
+  "name": "typescript-scope-kata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice choosing arrow functions vs regular methods by fixing `this`/scope bugs on the music-player hero types.",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --ignoreConfig --strict --lib es2022,dom --moduleDetection force --noEmit kata.ts",
+    "reset": "cp kata.starter.ts kata.ts && echo '✔ kata.ts reset to the starting (broken) state'",
+    "explain": "pnpm --silent check 2>&1 | claude -p 'You are a TypeScript tutor. Below is raw tsc output from a scope/`this` kata built on music-player types (Playlist, Player, VolumeControl, Album). If it is empty or shows no errors, congratulate the learner: the 7 type errors are closed (remind them TODO 7 is a runtime LOGIC bug tsc cannot see — check it against the solution). Otherwise, for EACH error explain in Smart Brevity: (1) which `this` is wrong and why — dynamic (call-site) vs lexical (definition-site) binding, (2) the JS gotcha at play (regular function invents its own this, arrow captures the enclosing scope, this-parameter typing, detached method), (3) the idiomatic fix in one line (arrow callback / arrow property / method returning an arrow / regular function with this: T / .call / method shorthand). Do NOT paste full solution code — nudge, do not solve. End with the single highest-priority fix to try next.'",
+    "solution": "tsc --ignoreConfig --strict --lib es2022,dom --moduleDetection force --noEmit kata.solution.ts && echo '✔ kata.solution.ts compiles clean'",
+    "verify": "tsc -p tsconfig.json && echo '✔ scope.ts, scope.errors.ts, kata.solution.ts all compile clean'"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.0"
+  }
+}

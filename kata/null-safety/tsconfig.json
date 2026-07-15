@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "target": "es2022",
+    "module": "preserve",
+    "moduleDetection": "force",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  // The three files that MUST compile clean. kata.ts is excluded on purpose —
+  // it is meant to fail until you fix it (run it explicitly, see README).
+  "include": ["null-safety.ts", "null-safety.errors.ts", "kata.solution.ts"]
+}

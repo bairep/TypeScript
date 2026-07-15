@@ -1,0 +1,17 @@
+{
+  "name": "typescript-null-safety-kata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice fixing null/undefined type errors on the music-player hero types.",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --ignoreConfig --strict --noUncheckedIndexedAccess --lib es2022,dom --moduleDetection force --noEmit kata.ts",
+    "reset": "cp kata.starter.ts kata.ts && echo '✔ kata.ts reset to the starting (broken) state'",
+    "explain": "pnpm --silent check 2>&1 | claude -p 'You are a TypeScript tutor. Below is raw tsc output from a null-safety kata built on music-player types (Track, PlaybackQuality). If it is empty or shows no errors, congratulate the learner: the kata is solved. Otherwise, for EACH error explain in Smart Brevity: (1) which value is null/undefined and why, (2) the JS gotcha at play if any (typeof null, ?? vs ||, noUncheckedIndexedAccess, non-null !), (3) the idiomatic fix in one line (narrow / early-return / ?. / ?? / type guard). Do NOT paste full solution code — nudge, do not solve. End with the single highest-priority fix to try next.'",
+    "solution": "tsc --ignoreConfig --strict --noUncheckedIndexedAccess --lib es2022,dom --moduleDetection force --noEmit kata.solution.ts && echo '✔ kata.solution.ts compiles clean'",
+    "verify": "tsc -p tsconfig.json && echo '✔ null-safety.ts, null-safety.errors.ts, kata.solution.ts all compile clean'"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.0"
+  }
+}
